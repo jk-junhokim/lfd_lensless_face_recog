@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Teaser placeholder">
+  <rect width="1200" height="400" fill="#f0f1f4"/>
+  <rect x="1" y="1" width="1198" height="398" fill="none" stroke="#d0d3da" stroke-width="2" stroke-dasharray="10 8"/>
+  <g fill="#8a8f99" font-family="'Google Sans', 'Noto Sans', sans-serif" text-anchor="middle">
+    <text x="600" y="190" font-size="34" font-weight="600">Teaser placeholder</text>
+    <text x="600" y="235" font-size="20">Replace static/images/teaser_placeholder.svg with your teaser figure or video</text>
+  </g>
+</svg>

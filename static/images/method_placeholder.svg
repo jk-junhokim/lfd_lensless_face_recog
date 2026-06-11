@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" role="img" aria-label="Method placeholder">
+  <rect width="1000" height="360" fill="#f0f1f4"/>
+  <rect x="1" y="1" width="998" height="358" fill="none" stroke="#d0d3da" stroke-width="2" stroke-dasharray="10 8"/>
+  <g fill="#8a8f99" font-family="'Google Sans', 'Noto Sans', sans-serif" text-anchor="middle">
+    <text x="500" y="170" font-size="30" font-weight="600">Method figure placeholder</text>
+    <text x="500" y="210" font-size="18">Replace static/images/method_placeholder.svg with your pipeline diagram</text>
+  </g>
+</svg>
