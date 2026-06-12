@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-        content="LFD: Lensless Face Detection and Recognition — privacy-preserving face recognition directly from lensless camera captures.">
-  <meta name="keywords" content="Lensless imaging, Face recognition, Privacy, FlatCam, Computational imaging">
+        content="LFD: Enabling Real-World Lensless Face Recognition with a Large-Scale Dataset — a large-scale real-world lensless face dataset with 21,080 images across diverse conditions and multiple lensless camera designs.">
+  <meta name="keywords" content="Lensless imaging, Face recognition, Dataset, PhlatCam, Computational imaging, ICCP 2026">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LFD: Lensless Face Detection and Recognition</title>
+  <title>LFD: Enabling Real-World Lensless Face Recognition with a Large-Scale Dataset</title>
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
         rel="stylesheet">
@@ -34,22 +34,20 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">LFD: Lensless Face Detection and Recognition</h1>
+          <h1 class="title is-1 publication-title">LFD: Enabling Real-World Lensless Face Recognition with a Large-Scale Dataset</h1>
           <div class="is-size-5 publication-authors">
-            <!-- TODO: replace with the author list -->
-            <span class="author-block">
-              <a href="#">Author One</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="#">Author Two</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="#">Author Three</a><sup>2</sup>
-            </span>
+            <span class="author-block">Junho Kim,</span>
+            <span class="author-block">Salman S. Khan,</span>
+            <span class="author-block">Sara Wan,</span>
+            <span class="author-block">Tomi Kuye,</span>
+            <span class="author-block">Ashok Veeraraghavan</span>
           </div>
 
           <div class="is-size-5 publication-authors">
-            <!-- TODO: replace with affiliations -->
-            <span class="author-block"><sup>1</sup>Affiliation One,</span>
-            <span class="author-block"><sup>2</sup>Affiliation Two</span>
+            <span class="author-block">Rice University ECE Department</span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block has-text-danger" style="font-weight:bold;">ICCP 2026</span>
           </div>
 
           <div class="column has-text-centered">
@@ -86,7 +84,7 @@
               </span>
               <!-- Data Link. -->
               <span class="link-block">
-                <a href="#"
+                <a href="DATA_REQUEST_FORM_URL"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="far fa-images"></i>
@@ -110,8 +108,9 @@
       <!-- TODO: replace with a teaser video/figure. Drop a file in static/images or static/videos. -->
       <img src="./static/images/teaser_placeholder.svg" alt="LFD teaser placeholder" width="100%"/>
       <h2 class="subtitle has-text-centered">
-        <span class="lfd">LFD</span> performs face detection and recognition directly from
-        lensless camera measurements, preserving privacy by never forming a conventional image.
+        <span class="lfd">LFD</span> is a large-scale, real-world lensless face dataset comprising
+        21,080 lensless raw measurements, reconstructions, and standard images captured under
+        diverse lighting, pose, and distance conditions across three lensless camera designs.
       </h2>
     </div>
   </div>
@@ -125,18 +124,31 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <!-- TODO: replace with the paper abstract. -->
           <p>
-            Lensless cameras replace the lens with a thin coded mask, producing multiplexed
-            measurements rather than human-viewable images. This makes them small, inexpensive,
-            and inherently privacy-preserving. We present <span class="lfd">LFD</span>, a pipeline
-            for face detection and recognition that operates on lensless captures.
+            Face recognition is a ubiquitously used computer vision task with applications ranging
+            from everyday smartphone biometrics to high-stakes security systems. Most face recognition
+            systems rely on traditional cameras, which often suffer from limitations such as bulky
+            form factors, high costs, and limited privacy protection. To address these limitations,
+            lensless cameras have emerged as an alternative. Lensless cameras use thin optical encoders
+            instead of lenses, enabling smaller size, lower cost, and greater design flexibility.
+            These cameras are typically paired with reconstruction algorithms that convert raw captures
+            into recognizable images. However, reconstructed images often contain artifacts, and the
+            reconstruction methods struggle to generalize well to real-world conditions. Furthermore,
+            existing face datasets do not account for the artifacts present in lensless images.
           </p>
           <p>
-            Our approach trains a reconstruction network, a face detector, and a recognition model
-            end-to-end over a differentiable lensless imaging forward model, then finetunes on real
-            prototype captures. We evaluate verification accuracy across multiple lensless prototypes
-            and against a standard lensed baseline.
+            To address this issue, we introduce the Lensless Face Dataset (<span class="lfd">LFD</span>),
+            a large-scale, real-world lensless face dataset. <span class="lfd">LFD</span> comprises
+            21,080 lensless raw measurements, reconstructions, and standard images of faces captured
+            under diverse lighting, angle, and distance. Our key contributions are:
+            (1) <em>Real-world lensless face data</em>: <span class="lfd">LFD</span> focuses on capturing
+            a diverse face dataset with varying levels of artifacts introduced under different environments;
+            (2) <em>In-the-wild captures</em>: 4,976 images are captured in outdoor settings with varying
+            intensities of natural light and different background patterns;
+            (3) <em>Multiple lensless devices</em>: <span class="lfd">LFD</span> includes face images
+            collected from three different types of lensless cameras, each with a unique optical encoder
+            mask. We use this hardware diversity to demonstrate generalization across different lensless
+            imaging devices, making it a valuable dataset for advancing lensless face recognition.
           </p>
         </div>
       </div>
@@ -185,11 +197,11 @@
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title">BibTeX</h2>
-    <pre><code>@article{lfd_lensless_face,
-  author  = {TODO},
-  title   = {LFD: Lensless Face Detection and Recognition},
-  journal = {TODO},
-  year    = {2026},
+    <pre><code>@inproceedings{kim2026lfd,
+  author    = {Kim, Junho and Khan, Salman S. and Wan, Sara and Kuye, Tomi and Veeraraghavan, Ashok},
+  title     = {{LFD}: Enabling Real-World Lensless Face Recognition with a Large-Scale Dataset},
+  booktitle = {Proceedings of the IEEE International Conference on Computational Photography (ICCP)},
+  year      = {2026},
 }</code></pre>
   </div>
 </section>
