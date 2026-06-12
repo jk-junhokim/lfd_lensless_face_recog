@@ -105,8 +105,7 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <!-- TODO: replace with a teaser video/figure. Drop a file in static/images or static/videos. -->
-      <img src="./static/images/teaser_placeholder.svg" alt="LFD teaser placeholder" width="100%"/>
+      <img src="./static/images/teaser.png" alt="LFD dataset examples" width="100%"/>
       <h2 class="subtitle has-text-centered">
         <span class="lfd">LFD</span> is a large-scale, real-world lensless face dataset comprising
         21,080 lensless raw measurements, reconstructions, and standard images captured under
@@ -178,18 +177,73 @@
       <div class="column is-full-width">
         <h2 class="title is-3">Method</h2>
         <div class="content has-text-justified">
-          <!-- TODO: replace with method description and figure. -->
           <p>
-            Placeholder for the method overview. Add a figure under
-            <code>static/images/</code> and reference it here, e.g.:
+            The lensless imaging process is modeled as a convolution of the scene
+            <em>X</em> with the camera's point spread function (PSF) <em>P</em>,
+            yielding the sensor measurement <em>Y = P ∗ X + N</em>. To recover
+            <em>X</em> from <em>Y</em>, we use <strong>FlatNet</strong>, a
+            two-stage reconstruction network consisting of a Trainable Camera
+            Inversion (Wiener-initialized filter in the Fourier domain) followed
+            by a U-Net perceptual enhancement stage. Reconstructed images are
+            then passed through a <strong>Faster R-CNN</strong> face detector to
+            crop the face region. Finally, a <strong>SENet</strong> recognition
+            network, trained with cross-entropy loss on identity labels, serves
+            as a feature extractor at test time — face embeddings are compared
+            via L2 distance for identity verification. All three stages are
+            trained separately; the recognition network is finetuned on LFD
+            training data while reconstruction and detection remain frozen.
           </p>
         </div>
         <div class="content has-text-centered">
-          <img src="./static/images/method_placeholder.svg" alt="LFD method placeholder" width="90%"/>
+          <img src="./static/images/method.png" alt="LFD pipeline overview" width="90%"/>
         </div>
       </div>
     </div>
     <!--/ Method. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Results</h2>
+        <div class="content has-text-justified">
+          <p>
+            We evaluate face verification performance using Area Under the ROC Curve (AUC)
+            across five subsets: Indoor Easy, Indoor All, Outdoor, Complete, and Hard.
+            The first table reports AUC on <strong>Prototype 1 (PhlatCam)</strong>, the primary
+            device used to collect LFD training data. Models trained directly on LFD
+            reconstructions consistently outperform those trained on standard or
+            simulated data across all subsets, with the largest gains on challenging
+            outdoor and hard conditions. The second table evaluates generalization to
+            <strong>Prototype 2 (PhlatCam)</strong>, a device with the same mask design but
+            different fabrication characteristics; the LFD-trained model transfers
+            effectively despite the PSF shift. The third table reports performance on a
+            <strong>Random Binary lensless camera</strong>, a fundamentally different mask
+            design unseen during training, demonstrating that LFD supports
+            generalization across distinct lensless optical encoders.
+          </p>
+        </div>
+
+        <div class="content has-text-centered">
+          <p class="has-text-weight-semibold">Prototype 1 (PhlatCam) — Intra-device Evaluation</p>
+          <img src="./static/images/intra_class_eval.png" alt="Prototype 1 AUC evaluation" width="80%"/>
+        </div>
+
+        <div class="content has-text-centered" style="margin-top:2rem;">
+          <p class="has-text-weight-semibold">Prototype 2 (PhlatCam) — Inter-device Generalization</p>
+          <img src="./static/images/inter_class_eval_phlat.png" alt="Prototype 2 AUC evaluation" width="80%"/>
+        </div>
+
+        <div class="content has-text-centered" style="margin-top:2rem;">
+          <p class="has-text-weight-semibold">Random Binary Lensless Camera — Cross-mask Generalization</p>
+          <img src="./static/images/inter_class_eval_rb.png" alt="Random Binary camera AUC evaluation" width="80%"/>
+        </div>
+
+      </div>
+    </div>
   </div>
 </section>
 
