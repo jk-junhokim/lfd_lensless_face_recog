@@ -160,3 +160,58 @@ body {
 #interpolation-image-wrapper img {
   border-radius: 5px;
 }
+
+.hf-logo {
+  width: 1.15em;
+  height: 1.15em;
+  display: block;
+}
+
+/* --- Figure rows (side-by-side images) --- */
+
+.roc-row,
+.setup-row {
+  margin-top: 0.5rem;
+  align-items: center;
+}
+
+.roc-row .column,
+.setup-row .column {
+  padding: 0.4rem;
+}
+
+.roc-plot,
+.setup-figure {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.roc-plot {
+  transition: transform 0.15s ease;
+}
+
+.roc-plot:hover {
+  transform: scale(1.02);
+}
+
+.roc-label {
+  margin-top: 2.5rem;
+}
+
+.figure-caption {
+  font-size: 0.85rem;
+  color: #6b6b6b;
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+/* The Results section uses a wider container so the three-across ROC rows stay
+   legible. Constrain its heading and prose to the 960px used by every other
+   section so the left edge lines up down the page. */
+.results-header {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}

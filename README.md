@@ -20,10 +20,14 @@ python -m http.server 8000
 Everything to edit lives in `index.html`, marked with `TODO` / `CHANGE_ME`:
 
 - **Title / authors / affiliations** — top hero section
-- **Links** — Paper, arXiv, Code, Data buttons
+- **Links** — arXiv, Code, Request Data, Hugging Face buttons
 - **Teaser** — replace `static/images/teaser_placeholder.svg` with a figure or
   swap the `<img>` for a `<video>` (drop the file in `static/videos/`)
 - **Abstract / Method** — section text and `static/images/method_placeholder.svg`
+- **Figure sections** — Lensless Imaging, Experimental Setup, Dataset
+  Characteristics, and the Results ROC rows all pull from
+  `static/images/project_page/`. Side-by-side rows use the `.roc-row` /
+  `.setup-row` classes in `static/css/index.css`.
 - **Video** — uncomment the Video section and set the YouTube embed URL
 - **BibTeX** — the `#BibTeX` section
 
@@ -40,3 +44,8 @@ Enable Pages via: **Settings → Pages → Source: Deploy from a branch →
 Branch: `main` / `/ (root)` → Save**.
 
 The companion code repo is `jk-junhokim/lfd-face-recog` (private until release).
+
+The dataset is hosted on Hugging Face at
+<https://huggingface.co/datasets/jk-junhokim/lfd-dataset-iccp2026> as a **gated**
+dataset — requests are reviewed manually under **Settings → Gated access** on the
+dataset page.

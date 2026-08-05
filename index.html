@@ -52,20 +52,11 @@
 
           <div class="column has-text-centered">
             <div class="publication-links">
-              <!-- PDF Link. -->
-              <span class="link-block">
-                <a href="#"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
               <!-- arXiv Link. -->
               <span class="link-block">
-                <a href="#"
-                   class="external-link button is-normal is-rounded is-dark">
+                <a href="https://arxiv.org/pdf/2607.10094"
+                   class="external-link button is-normal is-rounded is-dark"
+                   target="_blank" rel="noopener noreferrer">
                   <span class="icon">
                       <i class="ai ai-arxiv"></i>
                   </span>
@@ -75,21 +66,34 @@
               <!-- Code Link. -->
               <span class="link-block">
                 <a href="https://github.com/jk-junhokim/lfd-face-recog"
-                   class="external-link button is-normal is-rounded is-dark">
+                   class="external-link button is-normal is-rounded is-dark"
+                   target="_blank" rel="noopener noreferrer">
                   <span class="icon">
                       <i class="fab fa-github"></i>
                   </span>
                   <span>Code</span>
                   </a>
               </span>
-              <!-- Data Link. -->
+              <!-- Data Request Link. -->
               <span class="link-block">
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSd3Gnd5KpTDB_bKoh38fcotY6Uik-vTVgD8rq6uTCPZ1T7HOA/viewform?usp=header"
-                   class="external-link button is-normal is-rounded is-dark">
+                   class="external-link button is-normal is-rounded is-dark"
+                   target="_blank" rel="noopener noreferrer">
                   <span class="icon">
                       <i class="far fa-images"></i>
                   </span>
-                  <span>Data</span>
+                  <span>Request Data</span>
+                  </a>
+              </span>
+              <!-- Hugging Face Dataset Link. -->
+              <span class="link-block">
+                <a href="https://huggingface.co/datasets/jk-junhokim/lfd-dataset-iccp2026"
+                   class="external-link button is-normal is-rounded is-dark"
+                   target="_blank" rel="noopener noreferrer">
+                  <span class="icon">
+                      <img src="./static/images/huggingface.svg" alt="Hugging Face" class="hf-logo"/>
+                  </span>
+                  <span>Hugging Face</span>
                   </a>
               </span>
             </div>
@@ -172,6 +176,117 @@
 
 <section class="section">
   <div class="container is-max-desktop">
+    <!-- Lensless Imaging. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Lensless Imaging</h2>
+        <div class="content has-text-justified">
+          <p>
+            A mask-based lensless camera replaces the bulky focusing lens with an
+            ultra-thin optical encoder — here a contour-based phase mask placed roughly
+            1.95&nbsp;mm in front of the CMOS sensor, with an aperture stop that keeps the
+            encoded pattern within the sensor's dimensions. Because there is no lens, every
+            point in the scene is not focused to a point but spread across the sensor as the
+            camera's point spread function (PSF), so the raw measurement is a
+            <em>multiplexed</em> projection of the whole scene with no locally intact structure —
+            a face is simply not visible in it. This is what makes the design thin, cheap, and
+            inherently privacy-preserving, and also what makes recognition hard: the image must
+            first be computationally recovered, and whatever artifacts that recovery leaves
+            behind are what a downstream face recognition model has to live with.
+          </p>
+        </div>
+        <div class="content has-text-centered">
+          <img src="./static/images/project_page/lensless_system_concept.png"
+               alt="Lensless camera concept: phase mask and aperture stop in front of a bare sensor, and the resulting raw multiplexed measurement of a face"
+               width="72%"/>
+        </div>
+      </div>
+    </div>
+    <!--/ Lensless Imaging. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Experimental Setup. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Experimental Setup</h2>
+        <div class="content has-text-justified">
+          <p>
+            Indoor captures were collected in a fixed laboratory rig where a lensless prototype
+            and a reference webcam sit side by side on the same optical rail, so every lensless
+            measurement has a paired standard image. Illumination was varied deliberately using
+            five light sources — right, front, left, far right, and ceiling — combined into nine
+            distinct lighting conditions, while a 75&#8243; monitor behind the subject displayed random
+            MS-COCO backgrounds to decouple identity from scene content. For each lighting
+            combination, subjects rotated through 10 evenly spaced head angles (~35&deg; apart,
+            including extreme profile views), five expressions, and a sunglasses occlusion
+            condition, at camera distances of 30&ndash;50&nbsp;cm. Outdoor sessions followed the same
+            protocol without artificial lighting or the monitor, at two locations — a brick wall
+            and dense foliage — plus standing captures at 100&ndash;120&nbsp;cm facing six directions.
+            All procedures were approved by the Institutional Review Board with informed consent
+            from every participant.
+          </p>
+        </div>
+        <div class="columns is-centered setup-row">
+          <div class="column">
+            <img src="./static/images/project_page/exp_setup_1.png"
+                 alt="Diagram of the indoor capture setup: five numbered light sources, 75-inch background monitor, and subject-to-camera distances"
+                 class="setup-figure"/>
+          </div>
+          <div class="column">
+            <img src="./static/images/project_page/exp_setup_2.png"
+                 alt="Photograph of the capture rig: lensless camera (yellow box) and reference webcam (green box) mounted between studio lights"
+                 class="setup-figure"/>
+          </div>
+        </div>
+        <p class="figure-caption has-text-centered">
+          Indoor capture geometry (left) and the physical rig (right), with the lensless
+          prototype boxed in yellow and the paired reference webcam in green.
+        </p>
+      </div>
+    </div>
+    <!--/ Experimental Setup. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Dataset Characteristics. -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Dataset Characteristics</h2>
+        <div class="content has-text-justified">
+          <p>
+            What separates <span class="lfd">LFD</span> from prior lensless face data is the
+            difficulty it deliberately retains. Reconstructions carry extreme head poses,
+            sunglasses occlusion, exaggerated expressions, low-light interiors, cluttered outdoor
+            backgrounds, and small reflective accessories that saturate the sensor and bleed
+            across the whole measurement. Participants span the full Monk skin tone scale, with the
+            distribution balanced across the training and test splits so skin tone does not confound
+            evaluation. From these conditions we define five verification subsets of increasing
+            difficulty — <em>Indoor Easy</em>, <em>Indoor All</em>, <em>Outdoor</em>,
+            <em>Complete</em>, and <em>Hard</em> — which let a model be scored not just on average
+            accuracy but on exactly which real-world conditions break it.
+          </p>
+        </div>
+        <div class="content has-text-centered">
+          <img src="./static/images/project_page/dataset_characteristic.png"
+               alt="Grid of LFD reconstructions annotated with extreme pose, occlusion, reflective bright sources, diverse expression, and outdoor background"
+               width="62%"/>
+        </div>
+      </div>
+    </div>
+    <!--/ Dataset Characteristics. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
     <!-- Method. -->
     <div class="columns is-centered">
       <div class="column is-full-width">
@@ -205,42 +320,76 @@
 
 
 <section class="section">
-  <div class="container is-max-desktop">
+  <div class="container is-max-widescreen">
     <div class="columns is-centered">
       <div class="column is-full-width">
+        <div class="results-header">
         <h2 class="title is-3">Results</h2>
         <div class="content has-text-justified">
           <p>
-            We evaluate face verification performance using Area Under the ROC Curve (AUC)
-            across five subsets: Indoor Easy, Indoor All, Outdoor, Complete, and Hard.
-            The first table reports AUC on <strong>Prototype 1 (PhlatCam)</strong>, the primary
-            device used to collect LFD training data. Models trained directly on LFD
-            reconstructions consistently outperform those trained on standard or
-            simulated data across all subsets, with the largest gains on challenging
-            outdoor and hard conditions. The second table evaluates generalization to
+            We evaluate face verification with ROC curves and Area Under the Curve (AUC),
+            comparing recognition models trained on standard webcam images, on simulated
+            lensless measurements, and on <span class="lfd">LFD</span> reconstructions.
+            The first row reports <strong>Prototype 1 (PhlatCam)</strong>, the primary device
+            used to collect the training data; the LFD-trained model leads on every subset, and
+            the margin widens exactly where the task gets harder — from 0.947 vs. 0.884 AUC on
+            the Easy set to 0.808 vs. 0.625 outdoors. The second row evaluates generalization to
             <strong>Prototype 2 (PhlatCam)</strong>, a device with the same mask design but
-            different fabrication characteristics; the LFD-trained model transfers
-            effectively despite the PSF shift. The third table reports performance on a
-            <strong>Random Binary lensless camera</strong>, a fundamentally different mask
-            design unseen during training, demonstrating that LFD supports
-            generalization across distinct lensless optical encoders.
+            different fabrication and assembly error, and therefore a shifted PSF; the same
+            ranking holds without retraining. In the paper we further show that this transfer
+            extends to a <strong>Random Binary lensless camera</strong>, a fundamentally
+            different mask design unseen during training, indicating that
+            <span class="lfd">LFD</span> supports generalization across distinct lensless
+            optical encoders.
           </p>
         </div>
-
-        <div class="content has-text-centered">
-          <p class="has-text-weight-semibold">Prototype 1 (PhlatCam) — Intra-device Evaluation</p>
-          <img src="./static/images/intra_class_eval.png" alt="Prototype 1 AUC evaluation" width="80%"/>
         </div>
 
-        <div class="content has-text-centered" style="margin-top:2rem;">
-          <p class="has-text-weight-semibold">Prototype 2 (PhlatCam) — Inter-device Generalization</p>
-          <img src="./static/images/inter_class_eval_phlat.png" alt="Prototype 2 AUC evaluation" width="80%"/>
+        <p class="has-text-weight-semibold has-text-centered roc-label">Prototype 1 (PhlatCam) — Intra-device Evaluation</p>
+        <div class="columns is-centered roc-row">
+          <div class="column">
+            <a href="./static/images/project_page/proto1_eval_easy.png" target="_blank" rel="noopener noreferrer">
+              <img src="./static/images/project_page/proto1_eval_easy.png" alt="Prototype 1 ROC curves on the Easy set" class="roc-plot"/>
+            </a>
+          </div>
+          <div class="column">
+            <a href="./static/images/project_page/proto1_eval_outdoor.png" target="_blank" rel="noopener noreferrer">
+              <img src="./static/images/project_page/proto1_eval_outdoor.png" alt="Prototype 1 ROC curves on the Outdoor set" class="roc-plot"/>
+            </a>
+          </div>
+          <div class="column">
+            <a href="./static/images/project_page/proto1_eval_complete.png" target="_blank" rel="noopener noreferrer">
+              <img src="./static/images/project_page/proto1_eval_complete.png" alt="Prototype 1 ROC curves on the Complete set" class="roc-plot"/>
+            </a>
+          </div>
         </div>
+        <p class="figure-caption has-text-centered">
+          Easy / Outdoor / Complete. LFD-trained AUC 0.947 / 0.808 / 0.851 vs. standard-trained
+          0.884 / 0.625 / 0.763.
+        </p>
 
-        <div class="content has-text-centered" style="margin-top:2rem;">
-          <p class="has-text-weight-semibold">Random Binary Lensless Camera — Cross-mask Generalization</p>
-          <img src="./static/images/inter_class_eval_rb.png" alt="Random Binary camera AUC evaluation" width="80%"/>
+        <p class="has-text-weight-semibold has-text-centered roc-label">Prototype 2 (PhlatCam) — Inter-device Generalization</p>
+        <div class="columns is-centered roc-row">
+          <div class="column">
+            <a href="./static/images/project_page/proto2_eval_easy.png" target="_blank" rel="noopener noreferrer">
+              <img src="./static/images/project_page/proto2_eval_easy.png" alt="Prototype 2 ROC curves on the Easy set" class="roc-plot"/>
+            </a>
+          </div>
+          <div class="column">
+            <a href="./static/images/project_page/proto2_eval_outdoor.png" target="_blank" rel="noopener noreferrer">
+              <img src="./static/images/project_page/proto2_eval_outdoor.png" alt="Prototype 2 ROC curves on the Outdoor set" class="roc-plot"/>
+            </a>
+          </div>
+          <div class="column">
+            <a href="./static/images/project_page/proto2_eval_complete.png" target="_blank" rel="noopener noreferrer">
+              <img src="./static/images/project_page/proto2_eval_complete.png" alt="Prototype 2 ROC curves on the Complete set" class="roc-plot"/>
+            </a>
+          </div>
         </div>
+        <p class="figure-caption has-text-centered">
+          Easy / Outdoor / Complete. LFD-trained AUC 0.950 / 0.799 / 0.882 vs. standard-trained
+          0.910 / 0.657 / 0.804. Strong generalization across different PSF lensless camera.
+        </p>
 
       </div>
     </div>
